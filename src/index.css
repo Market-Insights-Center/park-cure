@@ -1,0 +1,454 @@
+/* Park Cure - Apple Human Interface Design System */
+:root {
+  --apple-blue: #0071E3;
+  --apple-blue-pressed: #0058B3;
+  --apple-green: #34C759;
+  --apple-orange: #FF9500;
+  --apple-red: #FF3B30;
+  
+  --bg-system: #F5F5F7;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #EBEBED;
+  --bg-grouped: #F2F2F7;
+  
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-tertiary: #86868B;
+  
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.15);
+  
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
+  --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  --shadow-sheet: 0 -8px 30px rgba(0, 0, 0, 0.12);
+  --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0F1115;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Outer Desktop Stage */
+.desktop-stage {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 24px 16px;
+  background: #0B0D11;
+}
+
+/* Top Tester Navigation Bar */
+.demo-topbar {
+  width: 100%;
+  max-width: 880px;
+  background: #16181E;
+  border: 1px solid #232730;
+  border-radius: 14px;
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.demo-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF;
+}
+
+.brand-badge-p {
+  background: var(--apple-blue);
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  color: #FFFFFF;
+}
+
+.brand-titles h1 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: #F5F5F7;
+}
+
+.brand-titles p {
+  font-size: 11px;
+  color: #86868B;
+}
+
+/* Native-style iOS Segmented Control in Top Bar */
+.role-segmented-control {
+  display: flex;
+  background: #0F1115;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid #232730;
+  gap: 2px;
+}
+
+.role-segment-btn {
+  border: none;
+  background: transparent;
+  color: #86868B;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.role-segment-btn.active {
+  background: #232730;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.role-segment-btn:hover:not(.active) {
+  color: #D1D1D6;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tool-btn {
+  background: #1F232B;
+  border: 1px solid #2B303C;
+  color: #D1D1D6;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+}
+
+.tool-btn:hover {
+  background: #2B303C;
+  color: #FFFFFF;
+}
+
+/* iPhone 16 Pro Frame */
+.iphone-frame-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.iphone-frame-wrapper.frame-mode {
+  width: 414px;
+  height: 852px;
+  background: #16181E;
+  border-radius: 54px;
+  padding: 11px;
+  box-shadow: 
+    0 0 0 2px #2A2E39,
+    0 0 0 6px #121419,
+    0 30px 70px rgba(0, 0, 0, 0.7);
+}
+
+.iphone-frame-wrapper.fullscreen-mode {
+  width: 100%;
+  max-width: 480px;
+  height: 94vh;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.iphone-screen {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-system);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.iphone-frame-wrapper.fullscreen-mode .iphone-screen {
+  border-radius: 20px;
+}
+
+/* iOS Status Bar */
+.ios-status-bar {
+  height: 48px;
+  width: 100%;
+  padding: 10px 24px 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1D1D1F;
+  pointer-events: none;
+}
+
+.dynamic-island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 118px;
+  height: 32px;
+  background: #000000;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  z-index: 1000;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.island-camera {
+  width: 10px;
+  height: 10px;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 50%;
+}
+
+.island-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #34C759;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-time {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Home Indicator */
+.ios-home-indicator {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 134px;
+  height: 5px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* App Viewport */
+.app-viewport {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 48px;
+  padding-bottom: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* SpotHero / Apple Maps Style Price Pins */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 10 !important;
+  font-family: var(--font-sans) !important;
+}
+
+.custom-map-pin {
+  background: transparent;
+  border: none;
+}
+
+.spot-price-pin {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: all 0.15s ease;
+}
+
+.spot-price-pin.optimal {
+  background: #1D1D1F;
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.spot-price-pin.selected {
+  background: var(--apple-blue);
+  color: #FFFFFF;
+  transform: translateY(-50%) scale(1.12);
+  box-shadow: 0 4px 14px rgba(0, 113, 227, 0.4);
+}
+
+.venue-pin {
+  background: #1D1D1F;
+  color: #FFFFFF;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Clean Animations */
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes laserScan {
+  0% { top: 12%; opacity: 0.7; }
+  50% { top: 84%; opacity: 1; }
+  100% { top: 12%; opacity: 0.7; }
+}
+
+.laser-beam {
+  position: absolute;
+  left: 6%;
+  width: 88%;
+  height: 2px;
+  background: #34C759;
+  box-shadow: 0 0 8px rgba(52, 199, 89, 0.8);
+  animation: laserScan 2.2s ease-in-out infinite;
+}
+
+/* Custom Scrollbars */
+.app-viewport::-webkit-scrollbar,
+.custom-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.app-viewport::-webkit-scrollbar-thumb,
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+
+/* ===== Real-phone mode: drop the mockup bezel and fill the screen ===== */
+@media (max-width: 600px) {
+  body { display: block; background: var(--bg-system); }
+  .desktop-stage {
+    padding: 0;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    background: var(--bg-system);
+  }
+  .demo-topbar {
+    flex-wrap: nowrap;
+    border-radius: 0;
+    border: none;
+    margin: 0;
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+    gap: 8px;
+    box-shadow: none;
+    flex-shrink: 0;
+  }
+  .brand-titles p,
+  .toolbar-actions .tool-btn:last-child,
+  .tool-btn span { display: none; }
+  .brand-titles h1 { font-size: 13px; white-space: nowrap; }
+  .role-segment-btn { padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+  .tool-btn { padding: 8px; }
+  .iphone-frame-wrapper.frame-mode,
+  .iphone-frame-wrapper.fullscreen-mode {
+    width: 100%;
+    max-width: none;
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .iphone-screen,
+  .iphone-frame-wrapper.fullscreen-mode .iphone-screen { border-radius: 0; }
+  .ios-status-bar,
+  .ios-home-indicator { display: none; }
+  .app-viewport {
+    padding-top: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
